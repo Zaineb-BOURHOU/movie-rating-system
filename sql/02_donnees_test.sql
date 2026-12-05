@@ -4,7 +4,7 @@ INSERT INTO GENRE (libelle_genre) VALUES ('Drame');
 INSERT INTO GENRE (libelle_genre) VALUES ('Action');
 INSERT INTO GENRE (libelle_genre) VALUES ('Romance');
 INSERT INTO GENRE (libelle_genre) VALUES ('Thriller');
-INSERT INTO GENRE (libelle_genre) VALUES ('Comédie');
+INSERT INTO GENRE (libelle_genre) VALUES (UNISTR('Com\00E9die'));
 INSERT INTO GENRE (libelle_genre) VALUES ('Animation');
 
 -- ===== FILMS =====
@@ -30,13 +30,13 @@ WHERE (f.titre, g.libelle_genre) IN (
     ('The Dark Knight', 'Action'),
     ('The Dark Knight', 'Thriller'),
     ('Forrest Gump', 'Drame'),
-    ('Forrest Gump', 'Comédie'),
+    ('Forrest Gump', UNISTR('Com\00E9die')),
     ('Parasite', 'Thriller'),
     ('Parasite', 'Drame'),
     ('The Matrix', 'Science-fiction'),
     ('The Matrix', 'Action'),
     ('Toy Story', 'Animation'),
-    ('Toy Story', 'Comédie')
+    ('Toy Story', UNISTR('Com\00E9die'))
 );
 
 -- ===== UTILISATEURS =====
@@ -51,7 +51,7 @@ SELECT 5, 'Excellent film !', f.id_film, u.id_utilisateur
 FROM FILM f, UTILISATEUR u WHERE f.titre = 'Inception' AND u.nom_utilisateur = 'Alice';
 
 INSERT INTO NOTE (valeur_note, commentaire, id_film, id_utilisateur)
-SELECT 4, 'Très bien construit', f.id_film, u.id_utilisateur
+SELECT 4, UNISTR('Tr\00E8s bien construit'), f.id_film, u.id_utilisateur
 FROM FILM f, UTILISATEUR u WHERE f.titre = 'Inception' AND u.nom_utilisateur = 'Bob';
 
 INSERT INTO NOTE (valeur_note, commentaire, id_film, id_utilisateur)
@@ -59,7 +59,7 @@ SELECT 4, 'Un classique', f.id_film, u.id_utilisateur
 FROM FILM f, UTILISATEUR u WHERE f.titre = 'Titanic' AND u.nom_utilisateur = 'Alice';
 
 INSERT INTO NOTE (valeur_note, commentaire, id_film, id_utilisateur)
-SELECT 5, 'Magnifique et émouvant', f.id_film, u.id_utilisateur
+SELECT 5, UNISTR('Magnifique et \00E9mouvant'), f.id_film, u.id_utilisateur
 FROM FILM f, UTILISATEUR u WHERE f.titre = 'Interstellar' AND u.nom_utilisateur = 'Mohamed';
 
 INSERT INTO NOTE (valeur_note, commentaire, id_film, id_utilisateur)
