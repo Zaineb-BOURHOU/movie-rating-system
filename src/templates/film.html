@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_macros.html" import etoiles %}
+{% block contenu %}
+{% set id_f, titre, annee, genres_f, moyenne, nb = f %}
+<a href="{{ url_for('films') }}" class="retour">← Retour au catalogue</a>
+
+<section class="fiche">
+  <h2>{{ titre }} <span class="annee">({{ annee }})</span></h2>
+  <p>{% if genres_f %}{% for g in genres_f.split(', ') %}<span class="puce">{{ g }}</span>{% endfor %}{% endif %}</p>
+  <p class="note grand">{{ etoiles(moyenne) }} <span class="nb">· {{ nb }} avis</span></p>
+  <a class="bouton" href="{{ url_for('evaluer', film=id_f) }}">Noter ce film</a>
+</section>
+
+<h3>Avis</h3>
+{% if notes %}
+  {% for nom, valeur, commentaire, date in notes %}
+  <article class="avis">
+    <div class="avis-tete">
+      <strong>{{ nom }}</strong>
+      <span class="etoiles">{{ '★' * valeur }}{{ '☆' * (5 - valeur) }}</span>
+      <span class="nb">{{ date.strftime('%d/%m/%Y') }}</span>
+    </div>
+    {% if commentaire %}<p>{{ commentaire }}</p>{% endif %}
+  </article>
+  {% endfor %}
+{% else %}
+  <p class="vide">Aucun avis pour le moment.</p>
+{% endif %}
+{% endblock %}

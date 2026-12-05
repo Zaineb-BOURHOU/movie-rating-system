@@ -1,18 +1,90 @@
-body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
-header { background: #1f2a44; color: #fff; padding: 12px 24px; }
-header h1 { margin: 0 0 8px; font-size: 1.4rem; }
-nav a { color: #cfd8ff; margin-right: 18px; text-decoration: none; }
-nav a:hover { color: #fff; text-decoration: underline; }
-main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 16px; }
-th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e3e6eb; }
-th { background: #e9edf5; }
-form { background: #fff; padding: 16px; border-radius: 6px; }
-form.inline { display: flex; gap: 10px; align-items: center; }
-label { display: block; margin-bottom: 12px; }
-input, select { display: block; margin-top: 4px; padding: 6px; min-width: 260px; }
-form.inline input { display: inline-block; margin: 0; }
-button { background: #2f5be7; color: #fff; border: 0; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
-.msg { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
-.succes { background: #d9f5e1; color: #17653a; }
-.erreur { background: #fde0e0; color: #8a1f1f; }
+:root {
+  --fond: #f4f5f9; --carte: #ffffff; --texte: #1d2433; --discret: #6b7385;
+  --bord: #d9dde7; --accent: #4f46e5; --accent-fonce: #4338ca;
+  --etoile: #f5a623; --puce: #eceefe; --puce-texte: #3730a3;
+  --ok-fond: #d9f5e1; --ok-texte: #17653a; --ko-fond: #fde0e0; --ko-texte: #8a1f1f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #11141c; --carte: #1b2030; --texte: #e8ebf4; --discret: #9aa3b8;
+    --bord: #2e3550; --accent: #7c83ff; --accent-fonce: #9aa0ff;
+    --puce: #272d4a; --puce-texte: #c4c8ff;
+    --ok-fond: #12351f; --ok-texte: #8be0aa; --ko-fond: #3d1a1a; --ko-texte: #ffa8a8;
+  }
+}
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0;
+       background: var(--fond); color: var(--texte); line-height: 1.5; }
+a { color: var(--accent); }
+
+header { background: var(--carte); border-bottom: 1px solid var(--bord);
+         position: sticky; top: 0; z-index: 10; }
+.bandeau { max-width: 1000px; margin: 0 auto; padding: 12px 20px;
+           display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--texte); }
+nav a { text-decoration: none; color: var(--discret); padding: 6px 12px; border-radius: 6px; margin-left: 4px; }
+nav a:hover { background: var(--puce); color: var(--texte); }
+nav a.actif { background: var(--accent); color: #fff; }
+
+main { max-width: 1000px; margin: 24px auto; padding: 0 20px 40px; }
+h2 { margin: 0 0 16px; }
+.compteur { font-size: .9rem; font-weight: 400; color: var(--discret); }
+
+/* Filtres */
+.filtres { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+input, select { padding: 8px 10px; border: 1px solid var(--bord); border-radius: 6px;
+                background: var(--carte); color: var(--texte); font: inherit; }
+.filtres input[type=search] { flex: 1; min-width: 200px; }
+button, .bouton { background: var(--accent); color: #fff; border: 0; padding: 9px 18px; border-radius: 6px;
+                  cursor: pointer; font: inherit; text-decoration: none; display: inline-block; }
+button:hover, .bouton:hover { background: var(--accent-fonce); }
+
+/* Cartes */
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 16px;
+         text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
+.carte:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.carte h3 { margin: 0 0 2px; }
+.carte p { margin: 6px 0; }
+.annee { color: var(--discret); }
+.puce { display: inline-block; background: var(--puce); color: var(--puce-texte);
+        border-radius: 999px; padding: 2px 10px; font-size: .8rem; margin: 0 6px 4px 0; }
+.etoiles { color: var(--etoile); letter-spacing: 1px; }
+.moy { font-weight: 600; }
+.nb, .vide { color: var(--discret); font-size: .9rem; }
+
+/* Fiche film */
+.retour { display: inline-block; margin-bottom: 12px; text-decoration: none; }
+.fiche { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+.fiche h2 { margin-bottom: 8px; }
+.note.grand { font-size: 1.3rem; }
+.avis { background: var(--carte); border: 1px solid var(--bord); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+.avis-tete { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.avis p { margin: 6px 0 0; }
+
+/* Tableau */
+table { width: 100%; border-collapse: collapse; background: var(--carte);
+        border: 1px solid var(--bord); border-radius: 10px; overflow: hidden; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--bord); }
+th { background: var(--puce); }
+.rang { font-size: 1.2rem; width: 50px; }
+
+/* Formulaires */
+.formulaire { background: var(--carte); border: 1px solid var(--bord); border-radius: 10px;
+              padding: 20px; max-width: 480px; }
+.formulaire label, .formulaire .champ { display: block; margin-bottom: 14px; }
+.formulaire input[type=text], .formulaire input[type=number], .formulaire select {
+  display: block; width: 100%; margin-top: 4px; }
+
+/* Saisie des étoiles */
+.etoiles-saisie { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 2px; }
+.etoiles-saisie input { position: absolute; opacity: 0; width: 0; pointer-events: none; }
+.etoiles-saisie label { font-size: 2.2rem; line-height: 1; cursor: pointer; color: var(--bord); margin: 0; }
+.etoiles-saisie label:hover,
+.etoiles-saisie label:hover ~ label,
+.etoiles-saisie input:checked ~ label { color: var(--etoile); }
+
+/* Messages */
+.msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+.succes { background: var(--ok-fond); color: var(--ok-texte); }
+.erreur { background: var(--ko-fond); color: var(--ko-texte); }

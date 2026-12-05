@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Ajouter un film</h2>
-<form method="post">
+<form method="post" class="formulaire">
   <label>Titre <input type="text" name="titre" maxlength="200" required></label>
   <label>Année de sortie <input type="number" name="annee" min="1888" max="2100" required></label>
   <label>Genres (séparés par des virgules) <input type="text" name="genres"></label>

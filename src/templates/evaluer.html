@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block contenu %}
 <h2>Évaluer un film</h2>
-<form method="post">
+<form method="post" class="formulaire">
   <label>Utilisateur
     <select name="utilisateur" required>
       {% for id_u, nom in utilisateurs %}<option value="{{ id_u }}">{{ nom }}</option>{% endfor %}
@@ -9,15 +9,22 @@
   </label>
   <label>Film
     <select name="film" required>
-      {% for id_f, titre, annee in films %}<option value="{{ id_f }}">{{ titre }} ({{ annee }})</option>{% endfor %}
+      {% for id_f, titre, annee in films %}
+        <option value="{{ id_f }}" {{ 'selected' if id_f == choix }}>{{ titre }} ({{ annee }})</option>
+      {% endfor %}
     </select>
   </label>
-  <label>Note (1 à 5)
-    <select name="note">
-      {% for n in [5, 4, 3, 2, 1] %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
-    </select>
+  <div class="champ">Note
+    <div class="etoiles-saisie">
+      {% for n in [5, 4, 3, 2, 1] %}
+        <input type="radio" name="note" id="n{{ n }}" value="{{ n }}" required>
+        <label for="n{{ n }}" title="{{ n }}/5">★</label>
+      {% endfor %}
+    </div>
+  </div>
+  <label>Commentaire (facultatif)
+    <input type="text" name="commentaire" maxlength="500">
   </label>
-  <label>Commentaire (facultatif) <input type="text" name="commentaire" maxlength="500"></label>
   <button>Enregistrer l'évaluation</button>
 </form>
 {% endblock %}

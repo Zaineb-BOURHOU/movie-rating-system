@@ -1,6 +1,6 @@
 import os
 import oracledb
-from flask import Flask, g, render_template, request, redirect, url_for, flash
+from flask import Flask, g, render_template, request, redirect, url_for, flash, abort
 from markupsafe import escape
 
 import dao
@@ -35,9 +35,24 @@ def erreur_base(e):
 
 @app.route("/")
 def films():
+    conn = get_conn()
     mot_cle = request.args.get("q", "").strip()
-    lignes = dao.lister_films(get_conn(), mot_cle)
-    return render_template("films.html", films=lignes, q=mot_cle)
+    id_genre = request.args.get("genre", default=0, type=int)
+    tri = request.args.get("tri", "titre")
+    lignes = dao.lister_films(conn, mot_cle, id_genre, tri)
+    return render_template("films.html", films=lignes, q=mot_cle,
+                           genres=dao.lister_genres(conn),
+                           id_genre=id_genre, tri=tri)
+
+
+@app.route("/film/<int:id_film>")
+def film(id_film):
+    conn = get_conn()
+    infos = dao.get_film(conn, id_film)
+    if infos is None:
+        abort(404)
+    return render_template("film.html", f=infos,
+                           notes=dao.lister_notes(conn, id_film))
 
 
 @app.route("/ajouter", methods=["GET", "POST"])
@@ -87,10 +102,12 @@ def evaluer():
                 try:
                     dao.noter_film(conn, id_f, id_u, valeur, commentaire)
                     flash("Votre évaluation a été enregistrée avec succès.", "succes")
-                    return redirect(url_for("classement"))
+                    return redirect(url_for("film", id_film=id_f))
                 except dao.ErreurMetier as e:
                     flash(str(e), "erreur")
-    return render_template("evaluer.html", utilisateurs=utilisateurs, films=films_liste)
+    choix = request.args.get("film", type=int)
+    return render_template("evaluer.html", utilisateurs=utilisateurs,
+                           films=films_liste, choix=choix)
 
 
 @app.route("/classement")

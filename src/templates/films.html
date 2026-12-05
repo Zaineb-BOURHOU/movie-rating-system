@@ -1,23 +1,37 @@
 {% extends "base.html" %}
+{% from "_macros.html" import etoiles %}
 {% block contenu %}
-<h2>Catalogue</h2>
-<form method="get" class="inline">
-  <input type="text" name="q" value="{{ q }}" placeholder="Titre ou mot-clé">
-  <button>Rechercher</button>
-  <a href="{{ url_for('films') }}">Tout afficher</a>
+<h2>Catalogue <span class="compteur">{{ films|length }} film(s)</span></h2>
+
+<form method="get" class="filtres">
+  <input type="search" name="q" value="{{ q }}" placeholder="Rechercher un titre…">
+  <select name="genre">
+    <option value="0">Tous les genres</option>
+    {% for id_g, libelle in genres %}
+      <option value="{{ id_g }}" {{ 'selected' if id_g == id_genre }}>{{ libelle }}</option>
+    {% endfor %}
+  </select>
+  <select name="tri">
+    <option value="titre" {{ 'selected' if tri == 'titre' }}>Tri : titre</option>
+    <option value="annee" {{ 'selected' if tri == 'annee' }}>Tri : année</option>
+    <option value="note" {{ 'selected' if tri == 'note' }}>Tri : mieux notés</option>
+  </select>
+  <button>Filtrer</button>
+  <a href="{{ url_for('films') }}">Réinitialiser</a>
 </form>
+
 {% if films %}
-<table>
-  <tr><th>ID</th><th>Titre</th><th>Année</th><th>Genres</th><th>Moyenne</th><th>Notes</th></tr>
-  {% for id_f, titre, annee, genres, moyenne, nb in films %}
-  <tr>
-    <td>{{ id_f }}</td><td>{{ titre }}</td><td>{{ annee }}</td>
-    <td>{{ genres or '-' }}</td>
-    <td>{{ moyenne if moyenne is not none else '-' }}</td><td>{{ nb }}</td>
-  </tr>
+<div class="grille">
+  {% for id_f, titre, annee, genres_f, moyenne, nb in films %}
+  <a class="carte" href="{{ url_for('film', id_film=id_f) }}">
+    <h3>{{ titre }}</h3>
+    <p class="annee">{{ annee }}</p>
+    <p>{% if genres_f %}{% for g in genres_f.split(', ') %}<span class="puce">{{ g }}</span>{% endfor %}{% endif %}</p>
+    <p class="note">{{ etoiles(moyenne) }} <span class="nb">({{ nb }})</span></p>
+  </a>
   {% endfor %}
-</table>
+</div>
 {% else %}
-<p>Aucun film trouvé.</p>
+<p class="vide">Aucun film ne correspond à ta recherche.</p>
 {% endif %}
 {% endblock %}

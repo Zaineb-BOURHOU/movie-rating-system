@@ -8,13 +8,15 @@
 </head>
 <body>
   <header>
-    <h1>🎬 Movie Rating System</h1>
-    <nav>
-      <a href="{{ url_for('films') }}">Films</a>
-      <a href="{{ url_for('ajouter') }}">Ajouter un film</a>
-      <a href="{{ url_for('evaluer') }}">Évaluer un film</a>
-      <a href="{{ url_for('classement') }}">Mieux notés</a>
-    </nav>
+    <div class="bandeau">
+      <a class="logo" href="{{ url_for('films') }}">🎬 Movie Rating</a>
+      <nav>
+        <a href="{{ url_for('films') }}" class="{{ 'actif' if request.endpoint in ('films', 'film') }}">Films</a>
+        <a href="{{ url_for('classement') }}" class="{{ 'actif' if request.endpoint == 'classement' }}">Classement</a>
+        <a href="{{ url_for('evaluer') }}" class="{{ 'actif' if request.endpoint == 'evaluer' }}">Évaluer</a>
+        <a href="{{ url_for('ajouter') }}" class="{{ 'actif' if request.endpoint == 'ajouter' }}">Ajouter</a>
+      </nav>
+    </div>
   </header>
   <main>
     {% with messages = get_flashed_messages(with_categories=true) %}

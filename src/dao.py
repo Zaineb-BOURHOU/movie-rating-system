@@ -14,8 +14,16 @@ def _select(conn, sql, **params):
         cur.close()
 
 
-def lister_films(conn, mot_cle=""):
-    sql = """
+TRIS = {
+    "titre": "f.titre",
+    "annee": "f.annee_sortie DESC, f.titre",
+    "note": "moyenne DESC NULLS LAST, nb_notes DESC, f.titre",
+}
+
+
+def lister_films(conn, mot_cle="", id_genre=0, tri="titre"):
+    ordre = TRIS.get(tri, TRIS["titre"])
+    sql = f"""
         SELECT f.id_film, f.titre, f.annee_sortie,
                (SELECT LISTAGG(g.libelle_genre, ', ')
                        WITHIN GROUP (ORDER BY g.libelle_genre)
@@ -26,9 +34,12 @@ def lister_films(conn, mot_cle=""):
                (SELECT COUNT(*) FROM NOTE n WHERE n.id_film = f.id_film) AS nb_notes
         FROM FILM f
         WHERE UPPER(f.titre) LIKE UPPER('%' || :mot_cle || '%')
-        ORDER BY f.titre
+          AND (:id_genre = 0 OR EXISTS (
+                SELECT 1 FROM FILM_GENRE fg2
+                WHERE fg2.id_film = f.id_film AND fg2.id_genre = :id_genre))
+        ORDER BY {ordre}
     """
-    return _select(conn, sql, mot_cle=mot_cle)
+    return _select(conn, sql, mot_cle=mot_cle, id_genre=id_genre)
 
 
 def lister_utilisateurs(conn):
@@ -119,3 +130,32 @@ def noter_film(conn, id_film, id_utilisateur, valeur, commentaire):
         raise
     finally:
         cur.close()
+
+
+def lister_genres(conn):
+    return _select(conn, "SELECT id_genre, libelle_genre FROM GENRE "
+                         "ORDER BY libelle_genre")
+
+
+def get_film(conn, id_film):
+    lignes = _select(conn, """
+        SELECT f.id_film, f.titre, f.annee_sortie,
+               (SELECT LISTAGG(g.libelle_genre, ', ')
+                       WITHIN GROUP (ORDER BY g.libelle_genre)
+                FROM FILM_GENRE fg JOIN GENRE g ON g.id_genre = fg.id_genre
+                WHERE fg.id_film = f.id_film) AS genres,
+               (SELECT ROUND(AVG(n.valeur_note), 2)
+                FROM NOTE n WHERE n.id_film = f.id_film) AS moyenne,
+               (SELECT COUNT(*) FROM NOTE n WHERE n.id_film = f.id_film) AS nb_notes
+        FROM FILM f WHERE f.id_film = :id_film
+    """, id_film=id_film)
+    return lignes[0] if lignes else None
+
+
+def lister_notes(conn, id_film):
+    return _select(conn, """
+        SELECT u.nom_utilisateur, n.valeur_note, n.commentaire, n.date_publication
+        FROM NOTE n JOIN UTILISATEUR u ON u.id_utilisateur = n.id_utilisateur
+        WHERE n.id_film = :id_film
+        ORDER BY n.date_publication DESC, n.id_note DESC
+    """, id_film=id_film)
