@@ -159,6 +159,12 @@ def ajouter_film(conn):
 
         conn.commit()
         print(f"Film « {titre} » ({annee}) ajouté avec succès (id {id_film}).")
+    except oracledb.IntegrityError as e:
+        conn.rollback()
+        if "UQ_FILM_TITRE_ANNEE" in str(e).upper():
+            print(f"Le film « {titre} » ({annee}) existe déjà.")
+        else:
+            print(f"Données refusées par la base : {e}")
     except oracledb.Error as e:
         conn.rollback()
         print(f"Erreur lors de l'ajout, opération annulée : {e}")
@@ -227,6 +233,12 @@ def evaluer_film(conn):
         )
         conn.commit()
         print("Votre évaluation a été enregistrée avec succès.")
+    except oracledb.IntegrityError as e:
+        conn.rollback()
+        if "UQ_NOTE_USER_FILM" in str(e).upper():
+            print("Vous avez déjà noté ce film. Une seule note par film est autorisée.")
+        else:
+            print(f"Données refusées par la base : {e}")
     except oracledb.Error as e:
         conn.rollback()
         print(f"Erreur lors de l'enregistrement, opération annulée : {e}")

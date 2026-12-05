@@ -10,7 +10,8 @@ CREATE TABLE FILM (
     titre         VARCHAR2(200) NOT NULL,
     annee_sortie  NUMBER(4) NOT NULL,
     CONSTRAINT pk_film PRIMARY KEY (id_film),
-    CONSTRAINT ck_film_annee CHECK (annee_sortie BETWEEN 1888 AND 2100)
+    CONSTRAINT ck_film_annee CHECK (annee_sortie BETWEEN 1888 AND 2100),
+    CONSTRAINT uq_film_titre_annee UNIQUE (titre, annee_sortie)
 );
 
 CREATE TABLE GENRE (
@@ -45,6 +46,7 @@ CREATE TABLE NOTE (
     id_utilisateur    NUMBER NOT NULL,
     CONSTRAINT pk_note PRIMARY KEY (id_note),
     CONSTRAINT ck_note_valeur CHECK (valeur_note BETWEEN 1 AND 5),
+    CONSTRAINT uq_note_user_film UNIQUE (id_utilisateur, id_film),
     CONSTRAINT fk_note_film FOREIGN KEY (id_film) REFERENCES FILM(id_film) ON DELETE CASCADE,
     CONSTRAINT fk_note_user FOREIGN KEY (id_utilisateur) REFERENCES UTILISATEUR(id_utilisateur) ON DELETE CASCADE
 );

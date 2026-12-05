@@ -35,6 +35,8 @@ Le MLD compte donc cinq tables, et non trois comme le suggère l'énoncé.
 - Clés étrangères avec `ON DELETE CASCADE`.
 - `CHECK` sur la note (1 à 5) et sur l'année de sortie (1888 à 2100).
 - `UNIQUE` sur le libellé du genre et sur l'email.
+- `UNIQUE (id_utilisateur, id_film)` sur NOTE : un utilisateur ne note un film qu'une fois.
+- `UNIQUE (titre, annee_sortie)` sur FILM : pas de film en double.
 - `NOT NULL` sur les champs obligatoires, `date_publication` par défaut à `SYSDATE`.
 
 Scripts : `sql/01_creation_tables.sql`, `sql/02_donnees_test.sql`.
@@ -88,6 +90,7 @@ Captures dans `docs/captures/` :
   incorrect. `lsnrctl status` a montré que le service de la CDB est `FREE`.
   Le compte `C##ZAINEB` étant un utilisateur commun, il faut s'y connecter et
   non à `freepdb1`.
+- Des doublons créés pendant les tests ont été détectés (Avatar, double note) et corrigés par des contraintes `UNIQUE` et la gestion de `IntegrityError`.
 
 ## 8. Conclusion et améliorations possibles
 L'application répond à toutes les fonctionnalités demandées, avec des données
