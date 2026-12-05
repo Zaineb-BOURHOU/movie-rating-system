@@ -10,6 +10,9 @@ avec une base de données Oracle (module IBDA).
 4. Évaluer un film (note de 1 à 5 et commentaire)
 5. Afficher le classement par note moyenne
 
+## Interface web (bonus)
+`python src/app.py` puis ouvrir http://127.0.0.1:5000
+
 ## Prérequis
 - Python 3.8+
 - Oracle Database (testé avec Oracle 23ai Free, service `FREE`)

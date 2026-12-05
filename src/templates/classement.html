@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Films les mieux notés</h2>
+{% if lignes %}
+<table>
+  <tr><th>#</th><th>Titre</th><th>Année</th><th>Moyenne</th><th>Notes</th></tr>
+  {% for titre, annee, moyenne, nb in lignes %}
+  <tr><td>{{ loop.index }}</td><td>{{ titre }}</td><td>{{ annee }}</td><td>{{ moyenne }}</td><td>{{ nb }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Aucune note enregistrée.</p>
+{% endif %}
+{% endblock %}

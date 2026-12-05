@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h2>Catalogue</h2>
+<form method="get" class="inline">
+  <input type="text" name="q" value="{{ q }}" placeholder="Titre ou mot-clé">
+  <button>Rechercher</button>
+  <a href="{{ url_for('films') }}">Tout afficher</a>
+</form>
+{% if films %}
+<table>
+  <tr><th>ID</th><th>Titre</th><th>Année</th><th>Genres</th><th>Moyenne</th><th>Notes</th></tr>
+  {% for id_f, titre, annee, genres, moyenne, nb in films %}
+  <tr>
+    <td>{{ id_f }}</td><td>{{ titre }}</td><td>{{ annee }}</td>
+    <td>{{ genres or '-' }}</td>
+    <td>{{ moyenne if moyenne is not none else '-' }}</td><td>{{ nb }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>Aucun film trouvé.</p>
+{% endif %}
+{% endblock %}

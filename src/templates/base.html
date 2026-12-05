@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Rating System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🎬 Movie Rating System</h1>
+    <nav>
+      <a href="{{ url_for('films') }}">Films</a>
+      <a href="{{ url_for('ajouter') }}">Ajouter un film</a>
+      <a href="{{ url_for('evaluer') }}">Évaluer un film</a>
+      <a href="{{ url_for('classement') }}">Mieux notés</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for categorie, message in messages %}
+        <div class="msg {{ categorie }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>
