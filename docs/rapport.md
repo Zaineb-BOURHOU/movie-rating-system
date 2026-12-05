@@ -1,14 +1,14 @@
 # Rapport de mini-projet : Movie Rating System
 
 **Module :** IBDA, Pr. Houda BENHAR
-**Étudiante :** [Prénom NOM], filière [GI/SID/IA]
+**Étudiante :** Zaineb BOURHOU, filière SID
 **Année universitaire :** 2026/2027
 
 ## 1. Introduction
 Ce projet consiste à développer une application console de gestion et
 d'évaluation de films. Technologies : Python 3, Oracle Database 23ai Free,
 bibliothèque `oracledb` (mode thin), `python-dotenv`, Git/GitHub.
-Dépôt : [lien GitHub]
+Dépôt : [\[lien GitHub\]](https://github.com/Zaineb-BOURHOU/movie-rating-system)
 
 ## 2. Conception
 ### MCD
