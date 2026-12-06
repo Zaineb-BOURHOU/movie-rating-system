@@ -1,19 +1,26 @@
 {% extends "base.html" %}
-{% from "_macros.html" import etoiles %}
+{% from "_macros.html" import mesure %}
 {% block contenu %}
-<h2>Films les mieux notés</h2>
+<div class="titre-page">
+  <h1>Classement</h1>
+  <p class="meta">Par note moyenne</p>
+</div>
+
 {% if lignes %}
-<table>
-  <tr><th>#</th><th>Titre</th><th>Année</th><th>Note moyenne</th><th>Avis</th></tr>
+<ol class="index">
   {% for titre, annee, moyenne, nb in lignes %}
-  <tr>
-    <td class="rang">{{ '🥇' if loop.index == 1 else '🥈' if loop.index == 2 else '🥉' if loop.index == 3 else loop.index }}</td>
-    <td>{{ titre }}</td><td>{{ annee }}</td>
-    <td>{{ etoiles(moyenne) }}</td><td>{{ nb }}</td>
-  </tr>
+  <li class="ligne ligne-rang">
+    <span class="rang">{{ '%02d'|format(loop.index) }}</span>
+    <span class="intitule">
+      <strong>{{ titre }}</strong>
+      <small>{{ annee }}</small>
+    </span>
+    <span class="avis-nb">{{ nb }} avis</span>
+    {{ mesure(moyenne) }}
+  </li>
   {% endfor %}
-</table>
+</ol>
 {% else %}
-<p class="vide">Aucune note enregistrée.</p>
+  <p class="vide">Aucune note enregistrée.</p>
 {% endif %}
 {% endblock %}

@@ -1,9 +1,10 @@
-{% macro etoiles(moyenne) %}
+{% macro mesure(moyenne) %}
   {% if moyenne is none %}
-    <span class="vide">Pas encore noté</span>
+    <span class="mesure vide">Pas de note</span>
   {% else %}
-    {% set n = moyenne|round|int %}
-    <span class="etoiles" title="{{ moyenne }}/5">{{ '★' * n }}{{ '☆' * (5 - n) }}</span>
-    <span class="moy">{{ moyenne }}</span>
+    <span class="mesure">
+      <b>{{ ('%.1f'|format(moyenne))|replace('.', ',') }}</b>
+      <i class="jauge"><i style="width: {{ moyenne * 20 }}%"></i></i>
+    </span>
   {% endif %}
 {% endmacro %}

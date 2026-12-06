@@ -7,24 +7,27 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header>
-    <div class="bandeau">
-      <a class="logo" href="{{ url_for('films') }}">🎬 Movie Rating</a>
+  <header class="entete">
+    <div class="conteneur entete-contenu">
+      <a class="marque" href="{{ url_for('films') }}">Movie Rating<span>.</span></a>
       <nav>
-        <a href="{{ url_for('films') }}" class="{{ 'actif' if request.endpoint in ('films', 'film') }}">Films</a>
+        <a href="{{ url_for('films') }}" class="{{ 'actif' if request.endpoint in ('films', 'film') }}">Catalogue</a>
         <a href="{{ url_for('classement') }}" class="{{ 'actif' if request.endpoint == 'classement' }}">Classement</a>
         <a href="{{ url_for('evaluer') }}" class="{{ 'actif' if request.endpoint == 'evaluer' }}">Évaluer</a>
         <a href="{{ url_for('ajouter') }}" class="{{ 'actif' if request.endpoint == 'ajouter' }}">Ajouter</a>
       </nav>
     </div>
   </header>
-  <main>
+
+  <main class="conteneur">
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for categorie, message in messages %}
-        <div class="msg {{ categorie }}">{{ message }}</div>
+        <p class="msg {{ categorie }}">{{ message }}</p>
       {% endfor %}
     {% endwith %}
     {% block contenu %}{% endblock %}
   </main>
+
+  <footer class="conteneur pied">BOURHOU ZAINEB @ MINI PROJECT</footer>
 </body>
 </html>

@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block contenu %}
-<h2>Ajouter un film</h2>
+<div class="titre-page"><h1>Ajouter un film</h1></div>
+
 <form method="post" class="formulaire">
-  <label>Titre <input type="text" name="titre" maxlength="200" required></label>
-  <label>Année de sortie <input type="number" name="annee" min="1888" max="2100" required></label>
-  <label>Genres (séparés par des virgules) <input type="text" name="genres"></label>
-  <button>Ajouter</button>
+  <label>Titre
+    <input type="text" name="titre" maxlength="200" required>
+  </label>
+  <label>Année de sortie
+    <input type="number" name="annee" min="1888" max="2100" required>
+  </label>
+  <label>Genres <span class="meta">(séparés par des virgules)</span>
+    <input type="text" name="genres" placeholder="Drame, Thriller">
+  </label>
+  <button type="submit">Ajouter au catalogue</button>
 </form>
 {% endblock %}
