@@ -19,7 +19,7 @@ avec une base de données Oracle (module IBDA).
 
 ## Installation
 ```bash
-git clone <url-du-depot>
+git clone [<url-du-depot>](https://github.com/Zaineb-BOURHOU/movie-rating-system.git)
 cd movie-rating-system
 python -m venv venv
 venv\Scripts\activate
