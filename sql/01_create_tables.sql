@@ -10,7 +10,7 @@ CREATE TABLE FILM (
     titre         VARCHAR2(200) NOT NULL,
     annee_sortie  NUMBER(4) NOT NULL,
     CONSTRAINT pk_film PRIMARY KEY (id_film),
-    CONSTRAINT ck_film_annee CHECK (annee_sortie BETWEEN 1888 AND 2100),
+    CONSTRAINT ck_film_annee CHECK (annee_sortie BETWEEN 1888 AND 2026),
     CONSTRAINT uq_film_titre_annee UNIQUE (titre, annee_sortie)
 );
 
